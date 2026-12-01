@@ -342,6 +342,55 @@
           target="_blank"
           rel="noopener"
         >Reserve a table</a>
+        <p class="visit-groups-link"><a href="#groups">Booking for a large group? Send us an inquiry</a></p>
+      </div>
+    </section>
+
+    <section class="groups" id="groups">
+      <div class="groups-inner">
+        <p class="eyebrow">Large groups</p>
+        <h2 class="script">Bring the crew</h2>
+        <p class="groups-lede">Tell us about your group and we'll get back to you by email.</p>
+
+        <form class="groups-form" id="groups-form" novalidate>
+          <div class="field">
+            <label for="g-name">Name</label>
+            <input id="g-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="g-email">Email</label>
+            <input id="g-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="g-phone">Phone <span>(optional)</span></label>
+            <input id="g-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="g-size">Party size</label>
+            <input id="g-size" name="party_size" type="number" min="1" max="200" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label for="g-date">Date</label>
+            <input id="g-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="g-time">Time</label>
+            <input id="g-time" name="time" type="time" required />
+          </div>
+          <div class="field field-wide">
+            <label for="g-occasion">Occasion <span>(optional)</span></label>
+            <input id="g-occasion" name="occasion" type="text" placeholder="Birthday, work party..." />
+          </div>
+          <div class="field field-wide">
+            <label for="g-notes">Anything else? <span>(optional)</span></label>
+            <textarea id="g-notes" name="notes" rows="4"></textarea>
+          </div>
+          <input class="groups-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field-wide groups-actions">
+            <button class="btn btn-primary" type="submit">Send inquiry</button>
+            <p class="groups-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -367,7 +416,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
-    const reveal = document.querySelectorAll('.menu, .gallery, .visit');
+    const reveal = document.querySelectorAll('.menu, .gallery, .visit, .groups');
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -427,5 +476,6 @@
     });
   </script>
   <script src="menu-sheet.js" defer></script>
+  <script src="groups-form.js" defer></script>
 </body>
 </html>
