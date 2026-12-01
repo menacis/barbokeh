@@ -74,8 +74,11 @@
         var name = (r[ix.name] || '').trim();
         var show = ix.show < 0 ? '' : (r[ix.show] || '').trim().toLowerCase();
         if (!byTab[tab] || !name || ['no', 'n', 'false', 'hide', '0'].indexOf(show) >= 0) return;
+        var heading = ix.heading < 0 ? '' : (r[ix.heading] || '').trim();
+        // A heading that just repeats the tab name (or a dash) means "no heading".
+        if (heading.toLowerCase() === tab || heading === '-') heading = '';
         byTab[tab].push({
-          heading: ix.heading < 0 ? '' : (r[ix.heading] || '').trim(),
+          heading: heading,
           name: name,
           desc: ix.description < 0 ? '' : (r[ix.description] || '').trim(),
         });
