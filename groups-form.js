@@ -42,21 +42,27 @@
     };
     button.disabled = true;
     say('Sending...');
+    var slow = setTimeout(function () { say('Still sending, this can take a few seconds...'); }, 6000);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 75000);
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined,
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || String(res.j.success) !== 'true') throw new Error(res.j.message || 'failed');
+        clearTimeout(slow);
         form.reset();
         form.classList.remove('was-checked');
         say("Thanks! Your inquiry is in. We'll reply by email soon.", 'ok');
       })
       .catch(function () {
+        clearTimeout(slow);
         say('Sorry, that did not send. Please email info@barbokeh.com or call (416) 461-5295.', 'error');
       })
-      .then(function () { button.disabled = false; });
+      .then(function () { clearTimeout(slow); clearTimeout(limit); button.disabled = false; });
   });
 })();
